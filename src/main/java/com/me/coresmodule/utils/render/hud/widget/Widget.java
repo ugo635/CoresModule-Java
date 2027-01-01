@@ -205,8 +205,7 @@ public abstract class Widget {
         return Objects.hash(internalID);
     }
 
-    private record WidgetLine(String text, int color) {
-    }
+    private record WidgetLine(String text, int color) {}
 
     @CmEvent
     public static void onRender(AfterHudRenderer event) {

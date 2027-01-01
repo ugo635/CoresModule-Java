@@ -15,18 +15,18 @@ public class Chat {
 
     /**
      * Shows a local chat message only visible to the player.
-     * @param s The message to display in the chat.
+     * @param message The message to display in the chat.
      */
-    public static void chat(String s) {
-        mc.gui.hud.getChat().addClientSystemMessage(Component.literal(s.replaceAll("&", "§")));
+    public static void chat(String message) {
+        mc.gui.hud.getChat().addClientSystemMessage(Component.literal(message.replace("&", "§")));
     }
 
     /**
      * Shows a local chat message only visible to the player.
-     * @param t The Component to display in the chat.
+     * @param comp The Component to display in the chat.
      */
-    public static void chat(Component t) {
-        mc.gui.hud.getChat().addClientSystemMessage(t);
+    public static void chat(Component comp) {
+        mc.gui.hud.getChat().addClientSystemMessage(comp);
     }
 
     /**

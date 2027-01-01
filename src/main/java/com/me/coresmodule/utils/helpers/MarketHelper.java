@@ -20,7 +20,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public class MarketHelper {
     private static volatile HashMap<String, Object> bazaar = null;
-    private static final int FIVE_MINUTES_IN_TICK = 20 * 60 * 5;
+    private static final int FIVE_MINUTES = 20 * 60 * 5;
 
     private static final HttpClient CLIENT = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(10))
@@ -37,7 +37,7 @@ public class MarketHelper {
     private static final AtomicBoolean updating = new AtomicBoolean(false);
 
     public static void register() {
-        Register.onTick(FIVE_MINUTES_IN_TICK, args -> updateCache());
+        Register.onTick(FIVE_MINUTES, args -> updateCache());
 
         updateCache();
     }
